@@ -1,0 +1,10 @@
+yt-dlp
+faster-whisper
+transformers>=4.30
+torch
+sentencepiece
+tqdm
+numpy
+streamlit
+fastapi
+uvicorn

@@ -1,0 +1,85 @@
+# Unified Docker Compose - Both CPU and GPU Support
+# Choose which one to run at startup
+
+version: '3.8'
+
+services:
+  # Backend with CPU (Default - Always works)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: yt-summarizer-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./shared/work:/app/shared/work
+      - ./shared/models:/app/shared/models
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Backend with GPU (Optional - Requires GPU setup)
+  backend-gpu:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: yt-summarizer-backend-gpu
+    ports:
+      - "8001:8000"  # Different port to avoid conflict
+    volumes:
+      - ./shared/work:/app/shared/work
+      - ./shared/models:/app/shared/models
+    environment:
+      - PYTHONUNBUFFERED=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    restart: unless-stopped
+    networks:
+      - app-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Frontend for CPU Backend
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: yt-summarizer-frontend-cpu
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Frontend for GPU Backend
+  frontend-gpu:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: yt-summarizer-frontend-gpu
+    ports:
+      - "8502:8501"  # Different port
+    environment:
+      - API_URL=http://backend-gpu:8000
+    depends_on:
+      - backend-gpu
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+

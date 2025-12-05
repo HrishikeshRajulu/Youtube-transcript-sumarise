@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Git
+.git/
+.gitignore
+
+# Temporary files
+work/
+temp/
+*.mp3
+*.mp4
+*.wav
+
+# Models (download at build time or runtime)
+models/
+
+# Documentation
+*.md
+!README.md
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+

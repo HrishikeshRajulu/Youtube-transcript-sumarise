@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # Backend API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: yt-summarizer-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./shared/work:/app/shared/work
+      - ./shared/models:/app/shared/models
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEFAULT_DEVICE=cpu
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Frontend Streamlit Service
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: yt-summarizer-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://backend:8000
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  shared-models:
+  shared-work:
+
