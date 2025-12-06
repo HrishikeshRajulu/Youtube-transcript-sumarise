@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# Models - these should be downloaded via download_models.py
+shared/models/
+models/
+*.safetensors
+*.bin
+*.onnx
+*.pth
+
+# Temporary work files
+shared/work/
+*.m4a
+*.mp3
+*.mp4
+*.wav
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.dockerignore
+
