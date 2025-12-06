@@ -33,3 +33,5 @@ shared/work/
 .DS_Store
 Thumbs.db
 
+# Docker
+.dockerignore

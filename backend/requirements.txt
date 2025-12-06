@@ -1,0 +1,15 @@
+# Backend dependencies
+fastapi
+uvicorn
+python-multipart
+pydantic
+
+# Core processing
+yt-dlp
+faster-whisper
+transformers>=4.30
+torch
+sentencepiece
+tqdm
+numpy
+
